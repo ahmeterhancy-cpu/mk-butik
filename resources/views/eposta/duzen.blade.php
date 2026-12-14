@@ -7,7 +7,7 @@
     renkler elle yazılır.
 
     Renkler logodan ölçülen paletin aynısı:
-      mürekkep #1c1a15 · altın metin #6e5a33 · altın çizgi #bc9c51
+      mürekkep #1c1a15 · altın metin #705d33 · altın çizgi #c4a664
       kâğıt #ffffff · kırık beyaz #faf7f0
 --}}
 <!DOCTYPE html>
@@ -30,7 +30,7 @@
                 <tr>
                     <td align="center" style="padding:34px 28px 24px; border-bottom:1px solid #e6dfd2;">
                         <a href="{{ url('/') }}" style="text-decoration:none;">
-                            <img src="{{ url('img/zeys-logo.png') }}"
+                            <img src="{{ url('img/mk-logo.png') }}"
                                  alt="{{ config('shop.ad') }}"
                                  width="168"
                                  style="display:block; width:168px; max-width:60%; height:auto; border:0;">
@@ -48,7 +48,7 @@
                 {{-- Alt bilgi --}}
                 <tr>
                     <td style="padding:22px 28px 26px; background:#faf7f0; border-top:1px solid #e6dfd2; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:1.7; color:#8a8275;">
-                        <p style="margin:0 0 8px; color:#6e5a33; font-size:11px; letter-spacing:2px; text-transform:uppercase;">
+                        <p style="margin:0 0 8px; color:#705d33; font-size:11px; letter-spacing:2px; text-transform:uppercase;">
                             {{ config('shop.ad') }}
                         </p>
                         <p style="margin:0 0 6px;">{{ config('shop.satici.adres') }}</p>
@@ -57,7 +57,7 @@
                         @endif
                         <p style="margin:0;">
                             <a href="https://instagram.com/{{ config('shop.sosyal.instagram') }}"
-                               style="color:#6e5a33; text-decoration:none;">
+                               style="color:#705d33; text-decoration:none;">
                                 &#64;{{ config('shop.sosyal.instagram') }}
                             </a>
                         </p>

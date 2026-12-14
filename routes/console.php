@@ -22,7 +22,7 @@ Artisan::command('inspire', function () {
  * gunluge dusuyor, is HIC calismiyordu — takili rezervler sonsuza kadar
  * stok tutuyordu. Kapanis (closure) ayni surecte calisir.
  */
-Schedule::call(fn () => Artisan::call('zeys:rezerv-temizle'))
+Schedule::call(fn () => Artisan::call('mk:rezerv-temizle'))
     ->everyFifteenMinutes()
-    ->name('zeys-rezerv-temizle')
+    ->name('mk-rezerv-temizle')
     ->withoutOverlapping();

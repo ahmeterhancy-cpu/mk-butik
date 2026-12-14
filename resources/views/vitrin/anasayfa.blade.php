@@ -1,7 +1,7 @@
 @extends('layout.vitrin')
 
-@section('baslik', config('shop.ad') . ' — Edirne')
-@section('aciklama', 'Zeys Fashion House, Edirne. Özenle seçilmiş kadın giyim koleksiyonları.')
+@section('baslik', config('shop.ad') . ' | ' . config('shop.slogan'))
+@section('aciklama', 'MK Butik by Merve Kuş, Edirne. Özenle seçilmiş kadın giyim koleksiyonları.')
 
 @push('yapisal_veri')
     @include('vitrin.parca.jsonld', ['tur' => 'magaza'])
@@ -56,8 +56,9 @@
     $genisListesi = $bannerGenis->isNotEmpty()
         ? $bannerGenis->map($bannerBicim)->all()
         : [
-            ['ust' => 'Edirne mağazamız', 'baslik' => 'Deneyerek alın', 'alt' => config('shop.satici.adres'),
-             'dugme' => 'Yol tarifi ve iletişim', 'adres' => url('/iletisim'), 'dis' => false, 'gorsel' => null, 'konum' => 'sol', 'ikon' => 'magaza'],
+            ['ust' => 'Online butik', 'baslik' => 'Kapınıza kadar',
+             'alt' => 'Siparişiniz özenle paketlenip kargo ile Türkiye’nin her yerine gönderilir. Sorularınız için WhatsApp’tayız.',
+             'dugme' => 'Bize ulaşın', 'adres' => url('/iletisim'), 'dis' => false, 'gorsel' => null, 'konum' => 'sol', 'ikon' => 'kamyon'],
             ['ust' => 'Kolay iade ve değişim', 'baslik' => config('shop.cayma_hakki_gun') . ' gün içinde iade',
              'alt' => 'Bedeni olmadı mı? Sipariş sayfanızdan birkaç tıkla değişim talebi açın.',
              'dugme' => 'İade koşulları', 'adres' => url('/sayfa/iade-degisim'), 'dis' => false, 'gorsel' => null, 'konum' => 'sol', 'ikon' => 'iade'],
@@ -102,20 +103,20 @@
             @empty
                 <div class="slayt-oge slayt-marka" id="slayt-1">
                     <div class="kap slayt-ic">
-                        <img class="slayt-logo" src="{{ asset('img/zeys-logo.png') }}"
-                             alt="{{ config('shop.ad') }}" width="340" height="251">
+                        <img class="slayt-logo" src="{{ asset('img/mk-logo.png') }}"
+                             alt="{{ config('shop.ad') }}" width="340" height="339">
                         <div class="slayt-metin">
-                            <p class="slayt-vurgu">Edirne'den kapınıza</p>
+                            <p class="slayt-vurgu">Online butik</p>
                             <h1 class="slayt-baslik">Zarafet, güncel bir dille</h1>
                             <p class="slayt-alt">
-                                Butiğimizde özenle seçtiğimiz kadın giyim parçaları artık çevrim içi.
+                                Özenle seçtiğimiz kadın giyim parçaları, kargo ile kapınıza.
                                 @if ($esik > 0)
                                     {{ number_format($esik, 0, ',', '.') }} TL ve üzeri siparişlerde kargo ücretsiz.
                                 @endif
                             </p>
                             <div class="slayt-dugmeler">
                                 <a class="dugme" href="{{ url('/koleksiyonlar') }}">Alışverişe başla</a>
-                                <a class="dugme dugme-cizgi" href="{{ url('/iletisim') }}">Mağazayı ziyaret et</a>
+                                <a class="dugme dugme-cizgi" href="{{ url('/iletisim') }}">Bize ulaşın</a>
                             </div>
                         </div>
                     </div>
@@ -207,7 +208,7 @@
         </section>
     @endif
 
-    {{-- 6. İkili geniş afiş — panel afişleri; yoksa mağaza ve iade bilgisi --}}
+    {{-- 6. İkili geniş afiş — panel afişleri; yoksa kargo ve iade bilgisi --}}
     <section class="kap bolum">
         <div class="afisler afisler-{{ min(2, count($genisListesi)) }}">
             @foreach ($genisListesi as $afis)

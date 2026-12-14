@@ -31,7 +31,7 @@ class OrderPayments
         }
 
         /*
-         * GECİKMELİ ÖDEME: rezervi zeys:rezerv-temizle tarafından
+         * GECİKMELİ ÖDEME: rezervi mk:rezerv-temizle tarafından
          * bırakılmış (ya da ödemesi "başarısız" düşmüş) bir siparişe
          * sonradan "başarılı" bildirimi gelebilir. Para gelmiştir ama
          * stok artık rezerve DEĞİL.

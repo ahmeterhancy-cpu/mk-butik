@@ -1,4 +1,4 @@
-/* Zeys Fashion House — sayfa bölümleri (ana sayfa) */
+/* MK Butik — sayfa bölümleri (ana sayfa) */
 
 .bolum { margin-top: 60px; }
 .bolum-ilk { margin-top: 0; }
@@ -45,7 +45,7 @@
 
 .slayt-marka .slayt-ic { justify-content: space-between; }
 
-.slayt-logo { width: min(380px, 34vw); flex: none; }
+.slayt-logo { width: min(300px, 28vw); flex: none; }
 
 .slayt-metin {
     max-width: 560px;
@@ -359,7 +359,7 @@
     .bolum { margin-top: 44px; }
     .slayt-oge { min-height: 0; }
     .slayt-ic { flex-direction: column; align-items: flex-start; gap: 10px; }
-    .slayt-logo { width: 180px; margin-top: 30px; }
+    .slayt-logo { width: 140px; margin-top: 30px; }
     .slayt-metin { padding-block: 20px 50px; }
     .slayt-oge:not(.slayt-marka) .slayt-metin { margin-block: 120px 50px; padding: 26px; }
     .slayt-vurgu { font-size: 30px; }

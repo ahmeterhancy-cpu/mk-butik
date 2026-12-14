@@ -18,8 +18,8 @@
 
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 6px;">
         <tr>
-            <td style="padding:18px 20px; background:#faf6ea; border:1px solid #e6dfd2; font-family:Arial,Helvetica,sans-serif;">
-                <p style="margin:0 0 6px; color:#6e5a33; font-size:11px; letter-spacing:2px; text-transform:uppercase;">
+            <td style="padding:18px 20px; background:#fbf7ec; border:1px solid #e6dfd2; font-family:Arial,Helvetica,sans-serif;">
+                <p style="margin:0 0 6px; color:#705d33; font-size:11px; letter-spacing:2px; text-transform:uppercase;">
                     Kargo bilgisi
                 </p>
                 <p style="margin:0; font-size:15px; color:#1c1a15;">

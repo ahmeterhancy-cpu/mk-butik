@@ -40,7 +40,7 @@
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
            style="border-collapse:collapse; margin:26px 0 0; font-family:Arial,Helvetica,sans-serif; font-size:14px;">
         <tr>
-            <td colspan="2" style="color:#6e5a33; font-size:11px; letter-spacing:2px; text-transform:uppercase; padding-bottom:10px;">
+            <td colspan="2" style="color:#705d33; font-size:11px; letter-spacing:2px; text-transform:uppercase; padding-bottom:10px;">
                 Talebe konu ürünler
             </td>
         </tr>
@@ -52,7 +52,7 @@
                         <br><span style="color:#8a8275; font-size:12px;">{{ $kalem->orderItem->variant_label }}</span>
                     @endif
                     @if ($kalem->exchangeVariant)
-                        <br><span style="color:#6e5a33; font-size:12px;">
+                        <br><span style="color:#705d33; font-size:12px;">
                             Değişim → {{ $kalem->exchangeVariant->label }}
                         </span>
                     @endif

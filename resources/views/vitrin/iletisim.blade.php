@@ -1,7 +1,7 @@
 @extends('layout.vitrin')
 
 @section('baslik', 'İletişim — ' . config('shop.ad'))
-@section('aciklama', 'Zeys Fashion House — Edirne mağaza adresi, telefon, WhatsApp ve yol tarifi.')
+@section('aciklama', 'MK Butik online butik — WhatsApp, telefon ve Instagram üzerinden bize ulaşın. Siparişler kargo ile Türkiye geneline gönderilir.')
 
 @section('icerik')
 @include('vitrin.parca.sayfa-basi', ['baslik' => 'İletişim'])
@@ -13,8 +13,7 @@
     $saatler = config('shop.iletisim.calisma_saatleri');
     $wa = \App\Support\Iletisim::whatsappBaglanti();
     $waGosterim = \App\Support\Iletisim::whatsappGosterim();
-    $harita = \App\Support\Iletisim::haritaGomme();
-    $yolTarifi = \App\Support\Iletisim::yolTarifi();
+    $esik = (float) config('shop.kargo.ucretsiz_esigi');
 @endphp
 
 <div class="kap iletisim-sayfa">
@@ -24,23 +23,9 @@
         {{-- Sol: ulaşma yolları --}}
         <div class="iletisim-kanallar">
             <p class="iletisim-giris">
-                Edirne’deki mağazamıza bekleriz. Beden, stok ve kargo sorularınız için
-                en hızlı yanıtı WhatsApp’tan alırsınız.
+                Beden, stok ve kargo sorularınız için en hızlı yanıtı
+                WhatsApp’tan alırsınız.
             </p>
-
-            <div class="iletisim-kart">
-                <span class="iletisim-ikon">@include('vitrin.parca.ikon', ['ad' => 'konum'])</span>
-                <div>
-                    <h2>Mağaza</h2>
-                    <address>{{ $adres }}</address>
-                    @if ($yolTarifi)
-                        <a class="iletisim-bag" href="{{ $yolTarifi }}" target="_blank" rel="noopener noreferrer">
-                            Yol tarifi al
-                            @include('vitrin.parca.ikon', ['ad' => 'ok-sag'])
-                        </a>
-                    @endif
-                </div>
-            </div>
 
             @if ($wa)
                 <div class="iletisim-kart">
@@ -48,7 +33,7 @@
                     <div>
                         <h2>WhatsApp</h2>
                         <p><a href="{{ $wa }}" target="_blank" rel="noopener noreferrer">{{ $waGosterim }}</a></p>
-                        <p class="iletisim-not">Mesajınıza mağaza saatleri içinde dönüş yapılır.</p>
+                        <p class="iletisim-not">Mesajınıza en kısa sürede dönüş yapılır.</p>
                     </div>
                 </div>
             @endif
@@ -97,25 +82,23 @@
             </div>
         </div>
 
-        {{-- Sağ: harita --}}
-        <div class="iletisim-harita-kutu">
-            @if ($harita)
-                {{--
-                    Harita gömülü iframe; tembel yüklenir ki sayfa açılışını
-                    yavaşlatmasın. Adresten üretilir, API anahtarı gerekmez.
-                --}}
-                <div class="harita-cerceve">
-                    <iframe src="{{ $harita }}"
-                            title="Zeys Fashion House — mağaza konumu"
-                            loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade"
-                            allowfullscreen></iframe>
-                </div>
-            @else
-                <div class="harita-cerceve harita-yok">
-                    <p>Mağaza adresi girildiğinde harita burada görünür.</p>
-                </div>
-            @endif
+        {{-- Sağ: fiziksel mağaza yok — yalnızca online satış --}}
+        <div class="iletisim-online">
+            <span class="iletisim-ikon">@include('vitrin.parca.ikon', ['ad' => 'sepet'])</span>
+            <h2>Yalnızca online satış</h2>
+            <p>
+                MK Butik bir online butiktir; fiziksel mağazamız bulunmuyor.
+                Tüm siparişler bu site üzerinden alınır ve kargo ile adresinize gönderilir.
+            </p>
+            <ul>
+                <li>Türkiye’nin her yerine kargo</li>
+                @if ($esik > 0)
+                    <li>{{ number_format($esik, 0, ',', '.') }} TL ve üzeri siparişlerde kargo ücretsiz</li>
+                @endif
+                <li>Teslimden sonra {{ config('shop.cayma_hakki_gun') }} gün içinde iade ve değişim</li>
+                <li>Güvenli ödeme</li>
+            </ul>
+            <a class="dugme" href="{{ url('/koleksiyonlar') }}">Alışverişe başla</a>
         </div>
     </div>
 
@@ -135,11 +118,16 @@
         </a>
     </div>
 
-    @if (config('shop.satici.unvan'))
+    @if (config('shop.satici.unvan') || $adres)
         <div class="iletisim-satici">
             <h2>Satıcı bilgileri</h2>
             <p>
-                {{ config('shop.satici.unvan') }}<br>
+                @if (config('shop.satici.unvan'))
+                    {{ config('shop.satici.unvan') }}<br>
+                @endif
+                @if ($adres)
+                    İşletme adresi (ziyarete açık değildir): {{ $adres }}<br>
+                @endif
                 @if (config('shop.satici.mersis'))
                     MERSİS: {{ config('shop.satici.mersis') }}<br>
                 @endif

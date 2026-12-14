@@ -109,7 +109,7 @@ class SeoVeKatalogTest extends TestCase
         $this->assertSame(JSON_ERROR_NONE, json_last_error(), 'JSON-LD gecerli olmali');
         $this->assertSame('Product', $veri['@type']);
         $this->assertSame('Saten Midi Elbise', $veri['name']);
-        $this->assertSame('Zeys Fashion House', $veri['brand']['name']);
+        $this->assertSame('MK Butik', $veri['brand']['name']);
         $this->assertCount(2, $veri['offers']);
     }
 
@@ -143,8 +143,8 @@ class SeoVeKatalogTest extends TestCase
 
         $veri = json_decode($eslesme[1] ?? '', true);
 
-        $this->assertSame('ClothingStore', $veri['@type'] ?? null);
-        $this->assertSame('Edirne', $veri['address']['addressLocality'] ?? null);
+        $this->assertSame('OnlineStore', $veri['@type'] ?? null);
+        $this->assertArrayNotHasKey('address', $veri);
     }
 
     public function test_canonical_ve_og_etiketleri_var(): void

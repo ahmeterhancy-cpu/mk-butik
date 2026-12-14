@@ -7,7 +7,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /**
- * İletişim sayfası, harita gömmesi ve sabit WhatsApp düğmesi.
+ * İletişim sayfası (yalnızca online satış, harita yok) ve sabit WhatsApp düğmesi.
  */
 class IletisimTest extends TestCase
 {
@@ -47,40 +47,18 @@ class IletisimTest extends TestCase
         }
     }
 
-    public function test_iletisim_sayfasi_harita_ve_yol_tarifi_gosterir(): void
+    public function test_fiziksel_magaza_yok_harita_ve_yol_tarifi_gosterilmez(): void
     {
-        config([
-            'shop.satici.adres' => 'Cumhuriyet Mahallesi 3049. Sokak No:3, Edirne',
-            'shop.iletisim.harita_embed' => '',
-            'shop.iletisim.harita_sorgu' => 'Zeys Fashion House Edirne',
-        ]);
+        config(['shop.satici.adres' => 'Şükrüpaşa Mahallesi — Edirne/Merkez']);
 
         $this->get('/iletisim')
             ->assertOk()
-            ->assertSee('<iframe', false)
-            ->assertSee('google.com/maps?q=Zeys%20Fashion%20House%20Edirne', false)
-            ->assertSee('Yol tarifi al')
-            ->assertSee('loading="lazy"', false);
-    }
-
-    public function test_sorgu_bossa_adrese_duser(): void
-    {
-        config([
-            'shop.iletisim.harita_embed' => '',
-            'shop.iletisim.harita_sorgu' => '',
-            'shop.satici.adres' => 'Saraclar Caddesi 1, Edirne',
-        ]);
-
-        $this->assertStringContainsString('Saraclar', (string) Iletisim::haritaGomme());
-    }
-
-    public function test_harita_ayardan_verilirse_o_kullanilir(): void
-    {
-        config(['shop.iletisim.harita_embed' => 'https://www.google.com/maps/embed?pb=ELLE-GIRILEN']);
-
-        $this->get('/iletisim')
-            ->assertOk()
-            ->assertSee('ELLE-GIRILEN', false);
+            ->assertDontSee('<iframe', false)
+            ->assertDontSee('Yol tarifi')
+            ->assertSee('Yalnızca online satış')
+            ->assertSee('fiziksel mağazamız bulunmuyor')
+            // yasal zorunluluk: satıcı adresi yine de görünür
+            ->assertSee('Şükrüpaşa Mahallesi — Edirne/Merkez');
     }
 
     public function test_iletisim_sayfasi_kanallari_ve_yonlendirmeleri_listeler(): void

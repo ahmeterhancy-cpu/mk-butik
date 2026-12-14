@@ -90,7 +90,7 @@ class KvkkController extends Controller
                 ])->all(),
         ];
 
-        $dosya = 'zeys-verilerim-'.now()->format('Ymd').'.json';
+        $dosya = 'mkbutik-verilerim-'.now()->format('Ymd').'.json';
 
         return response()->json($veri, 200, [
             'Content-Disposition' => 'attachment; filename="'.$dosya.'"',

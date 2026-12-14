@@ -1,19 +1,20 @@
 /*
- * Zeys Fashion House — temel jetonlar
+ * MK Butik — temel jetonlar
  *
  * DÜZEN: PressMart (presslayouts.com, home-2) referans alındı — üst şerit,
  * arama çubuklu başlık, renkli menü bandı, kategori daireleri, sekmeli
  * ürün ızgarası, özellik şeridi, açık gri alt bilgi, mobil alt menü.
  *
- * RENK: referansın yeşili (#059473) markaya yabancı; yerine logodan
- * ÖLÇÜLMÜŞ altının koyu tonları geçti. Referansta yeşil nerede kullanılıyorsa
+ * RENK: MK Butik logosunun altın gradyanından ölçüldü (açık #DFC27E →
+ * orta #C4A664 → koyu #A38A50, ton 41°). Koyu tonlar aynı tonda,
+ * yalnız açıklık düşürülerek okunaklı hâle getirildi. Referansta yeşil nerede kullanılıyorsa
  * burada --vurgu kullanılır. Tek jeton değişirse bütün site değişir.
  *
  * KONTRAST — beyaz zemin üzerinde ölçülen oranlar:
- *   #BC9C51  2.62:1   yalnız dekor (logo altını) — METİN OLMAZ
- *   #7D6840  5.43:1   --vurgu: bant, düğme zemini (üstünde beyaz yazı)
- *   #5F4E2E  8.40:1   --vurgu-koyu: bant içindeki koyu blok, hover
- *   #6E5A33  6.62:1   --gold-ink: altın renkli metin
+ *   #C4A664  2.34:1   yalnız dekor (logo altını) — METİN OLMAZ
+ *   #7F6A3D  5.21:1   --vurgu: bant, düğme zemini (üstünde beyaz yazı)
+ *   #61512E  7.71:1   --vurgu-koyu: bant içindeki koyu blok, hover
+ *   #705D33  6.36:1   --gold-ink: altın renkli metin
  */
 
 :root {
@@ -32,20 +33,21 @@
     --line-strong: #d6d6d6;
 
     /* Marka vurgusu (referanstaki yeşilin yerine) */
-    --vurgu: #7d6840;
-    --vurgu-koyu: #5f4e2e;
-    --vurgu-acik: #f6f1e6;
+    --vurgu: #7f6a3d;
+    --vurgu-koyu: #61512e;
+    --vurgu-acik: #f7f1e4;
 
     /* Altın — logodan ölçüldü */
-    --gold: #bc9c51;         /* dekor: yıldız, çizgi, rozet zemini. METİN DEĞİL. */
-    --gold-deep: #816c44;
-    --gold-ink: #6e5a33;     /* altın metin rengi — okunaklı */
-    --gold-pale: #ecdfb7;
-    --gold-wash: #faf6ea;
+    --gold-light: #dfc27e;   /* logo gradyanının açık ucu — yalnız dekor */
+    --gold: #c4a664;         /* dekor: yıldız, çizgi, rozet zemini. METİN DEĞİL. */
+    --gold-deep: #887244;
+    --gold-ink: #705d33;     /* altın metin rengi — okunaklı */
+    --gold-pale: #efe2be;
+    --gold-wash: #fbf7ec;
 
     /* Rozetler — referans: indirim yeşil, öne çıkan turuncu */
     --rozet-indirim: #2f6f4a;
-    --rozet-yeni: #bc9c51;   /* üstünde koyu yazı (7.9:1) */
+    --rozet-yeni: #c4a664;   /* üstünde koyu yazı (7.9:1) */
 
     /* Durum */
     --ok: #2f6f4a;

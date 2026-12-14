@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Log;
  */
 class ReleaseStaleReservations extends Command
 {
-    protected $signature = 'zeys:rezerv-temizle {--dakika=90 : Bu kadar dakikadan eski bekleyen ödemeler}';
+    protected $signature = 'mk:rezerv-temizle {--dakika=90 : Bu kadar dakikadan eski bekleyen ödemeler}';
 
     protected $description = 'Ödemesi yarıda kalan siparişlerin stok rezervini serbest bırakır';
 

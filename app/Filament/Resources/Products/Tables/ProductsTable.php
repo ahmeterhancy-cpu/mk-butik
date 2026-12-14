@@ -26,7 +26,7 @@ class ProductsTable
                     ->disk('public')
                     ->label('Görsel')
                     ->square()
-                    ->defaultImageUrl(asset('img/zeys-logo-sm.png')),
+                    ->defaultImageUrl(asset('img/mk-logo-sm.png')),
 
                 TextColumn::make('name')
                     ->label('Ürün')

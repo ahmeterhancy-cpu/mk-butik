@@ -28,31 +28,31 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName(config('shop.ad'))
-            ->brandLogo(asset('img/zeys-logo.png'))
+            ->brandLogo(asset('img/mk-logo.png'))
             ->brandLogoHeight('2.2rem')
-            ->favicon(asset('img/zeys-logo-sm.png'))
+            ->favicon(asset('img/mk-logo-sm.png'))
             ->colors([
                 /*
                  * TUZAK: Color::hex() KULLANMAYIN. Verilen renkten yalnızca
                  * hue'yu alıp kendi doygunluk/parlaklık rampasını kurar ve
                  * markanın altınını bambaşka bir sarıya çevirir.
                  *
-                 * Aşağıdaki merdiven logodan ölçülen #BC9C51 çevresinde elle
+                 * Aşağıdaki merdiven MK Butik logosundan ölçülen #C4A664 çevresinde elle
                  * yazıldı. 800 ve üstü metin tonlarıdır (beyaz üstünde
                  * okunaklı), 500 ve altı yüzey/çizgi tonlarıdır.
                  */
                 'primary' => [
-                    50 => '250, 246, 234',
-                    100 => '244, 236, 214',
-                    200 => '236, 223, 183',
-                    300 => '221, 201, 143',
-                    400 => '205, 178, 109',
-                    500 => '188, 156, 81',
-                    600 => '161, 131, 63',
-                    700 => '134, 106, 51',
-                    800 => '110, 90, 51',
-                    900 => '90, 74, 44',
-                    950 => '51, 42, 24',
+                    50 => '251, 247, 236',
+                    100 => '246, 239, 220',
+                    200 => '239, 226, 190',
+                    300 => '223, 194, 126',
+                    400 => '210, 180, 113',
+                    500 => '196, 166, 100',
+                    600 => '163, 138, 80',
+                    700 => '136, 114, 68',
+                    800 => '112, 93, 51',
+                    900 => '97, 81, 46',
+                    950 => '54, 45, 26',
                 ],
             ])
             ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('filament.cipler-stil'))

@@ -67,16 +67,10 @@
     if (($tur ?? null) === 'magaza') {
         $jsonLd = [
             '@context' => 'https://schema.org',
-            '@type' => 'ClothingStore',
+            '@type' => 'OnlineStore',
             'name' => config('shop.ad'),
             'url' => url('/'),
-            'image' => asset('img/zeys-logo.png'),
-            'address' => [
-                '@type' => 'PostalAddress',
-                'streetAddress' => config('shop.satici.adres'),
-                'addressLocality' => 'Edirne',
-                'addressCountry' => 'TR',
-            ],
+            'image' => asset('img/mk-logo.png'),
             'sameAs' => ['https://instagram.com/'.config('shop.sosyal.instagram')],
         ];
 

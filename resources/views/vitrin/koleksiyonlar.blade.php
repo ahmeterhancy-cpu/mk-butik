@@ -1,7 +1,7 @@
 @extends('layout.vitrin')
 
 @section('baslik', 'Mağaza — ' . config('shop.ad'))
-@section('aciklama', 'Zeys Fashion House koleksiyonları ve tüm parçalar.')
+@section('aciklama', 'MK Butik koleksiyonları ve tüm parçalar.')
 
 @section('icerik')
     @include('vitrin.parca.sayfa-basi', ['baslik' => 'Mağaza', 'konum' => ['Tüm Ürünler' => null]])

@@ -1,4 +1,4 @@
-/* Zeys Fashion House — yerleşim (PressMart düzeni) */
+/* MK Butik — yerleşim (PressMart düzeni) */
 
 .kap {
     width: 100%;
@@ -72,7 +72,7 @@
 }
 
 .baslik-logo { line-height: 0; }
-.baslik-logo img { width: 104px; height: auto; }
+.baslik-logo img { width: 84px; height: auto; }
 
 .baslik-arama {
     display: flex;
@@ -531,7 +531,7 @@
 
     .mobil-menu { display: block; }
     .baslik-logo { justify-self: center; }
-    .baslik-logo img { width: 70px; }
+    .baslik-logo img { width: 56px; }
     .baslik-arama { display: none; }
     .baslik-ikon-arama { display: inline-flex; }
     .baslik-ikonlar { gap: 16px; }

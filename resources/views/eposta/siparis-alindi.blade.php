@@ -24,7 +24,7 @@
     @if (filled($metin['not']))
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:30px 0 0;">
             <tr>
-                <td style="padding:16px 18px; background:#faf6ea; border-left:2px solid #bc9c51; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:1.7; color:#554f44;">
+                <td style="padding:16px 18px; background:#fbf7ec; border-left:2px solid #c4a664; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:1.7; color:#554f44;">
                     {!! nl2br(e($metin['not'])) !!}
                 </td>
             </tr>

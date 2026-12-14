@@ -21,7 +21,7 @@ class CouponForm
                 ->schema([
                     TextInput::make('code')
                         ->label('Kod')
-                        ->placeholder('ZEYS20')
+                        ->placeholder('MK20')
                         ->required()
                         ->unique(ignoreRecord: true)
                         ->maxLength(60)

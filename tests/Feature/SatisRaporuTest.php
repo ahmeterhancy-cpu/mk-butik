@@ -130,7 +130,7 @@ class SatisRaporuTest extends TestCase
             ->assertSet('filtre.bitis', fn ($v) => str_starts_with((string) $v, '2026-08-31'))
             ->assertDontSee('Saten Elbise')
             ->callAction('csv')
-            ->assertFileDownloaded('zeys-satis-20260801-20260831.csv');
+            ->assertFileDownloaded('mkbutik-satis-20260801-20260831.csv');
     }
 
     public function test_musteri_rapora_erisemez(): void

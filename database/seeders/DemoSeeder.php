@@ -94,7 +94,7 @@ class DemoSeeder extends Seeder
                 [
                     'name' => $ad,
                     'collection_id' => $koleksiyonlar[$koleksiyon]->id,
-                    'base_sku' => 'ZEYS-'.str_pad((string) $sayac, 3, '0', STR_PAD_LEFT),
+                    'base_sku' => 'MK-'.str_pad((string) $sayac, 3, '0', STR_PAD_LEFT),
                     'short_description' => 'Demo ürün — açıklama ve fotoğraf mağaza tarafından girilecek.',
                     'material' => '%100 pamuk',
                     'care_notes' => '30 derecede yıkayınız, ütü orta ısı.',

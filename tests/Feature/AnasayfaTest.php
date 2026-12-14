@@ -16,7 +16,7 @@ class AnasayfaTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('Zeys Fashion House')
+            ->assertSee('MK Butik')
             ->assertSee('Zarafet', false);
     }
 
@@ -77,6 +77,6 @@ class AnasayfaTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Edirne', false)
-            ->assertSee('zeysfashionhouse');
+            ->assertSee('by_mervekus');
     }
 }

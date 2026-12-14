@@ -62,7 +62,7 @@
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
        style="margin:26px 0 0; font-family:Arial,Helvetica,sans-serif; font-size:13px; line-height:1.7;">
     <tr>
-        <td style="color:#6e5a33; font-size:11px; letter-spacing:2px; text-transform:uppercase; padding-bottom:8px;">
+        <td style="color:#705d33; font-size:11px; letter-spacing:2px; text-transform:uppercase; padding-bottom:8px;">
             Teslimat adresi
         </td>
     </tr>
@@ -84,7 +84,7 @@
     @php($fatura = $order->billing_address ?? [])
     @if (! empty($fatura))
         <tr>
-            <td style="color:#6e5a33; font-size:11px; letter-spacing:2px; text-transform:uppercase; padding:18px 0 8px;">
+            <td style="color:#705d33; font-size:11px; letter-spacing:2px; text-transform:uppercase; padding:18px 0 8px;">
                 Fatura
             </td>
         </tr>

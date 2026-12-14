@@ -17,7 +17,7 @@ use Illuminate\Validation\Rules\Password;
  */
 class CreateAdminUser extends Command
 {
-    protected $signature = 'zeys:yonetici
+    protected $signature = 'mk:yonetici
         {--ad= : Ad soyad}
         {--eposta= : E-posta adresi}
         {--parola= : Parola (verilmezse rastgele üretilir)}';

@@ -191,7 +191,7 @@ class VitrinTest extends TestCase
         $this->get('/iletisim')
             ->assertOk()
             ->assertSee('Edirne', false)
-            ->assertSee('zeysfashionhouse');
+            ->assertSee('by_mervekus');
     }
 
     public function test_renk_ekseni_kart_uzerinde_nokta_olarak_cikar(): void

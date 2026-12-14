@@ -5,22 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title>{{ config('shop.ad') }} — Yakında</title>
-    <link rel="icon" href="{{ asset('img/zeys-logo-sm.png') }}" type="image/png">
+    <link rel="icon" href="{{ asset('img/mk-logo-sm.png') }}" type="image/png">
     @vite(['resources/css/app.css'])
 </head>
 <body>
     {{-- Bakım perdesi: menü, sepet ya da oturuma bağlı hiçbir şey yok --}}
     <main class="bakim">
-        <img src="{{ asset('img/zeys-logo.png') }}" alt="{{ config('shop.ad') }}" width="300" height="221">
+        <img src="{{ asset('img/mk-logo.png') }}" alt="{{ config('shop.ad') }}" width="300" height="299">
 
         <h1>Çok yakında</h1>
 
         <p>
-            Çevrim içi mağazamızı hazırlıyoruz. Bu sürede Edirne'deki butiğimizde
-            sizi bekliyoruz.
+            Online butiğimizi hazırlıyoruz. Bu sürede sorularınız ve siparişleriniz
+            için Instagram ya da WhatsApp üzerinden bize ulaşabilirsiniz.
         </p>
-
-        <address>{{ config('shop.satici.adres') }}</address>
 
         <p>
             <a href="https://instagram.com/{{ config('shop.sosyal.instagram') }}" rel="noopener noreferrer">

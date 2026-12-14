@@ -26,8 +26,8 @@
         <li>
             @include('vitrin.parca.ikon', ['ad' => 'destek'])
             <div>
-                <h3>Mağaza Desteği</h3>
-                <p>Sorularınız için Instagram ve telefon</p>
+                <h3>Müşteri Desteği</h3>
+                <p>Sorularınız için WhatsApp ve Instagram</p>
             </div>
         </li>
     </ul>

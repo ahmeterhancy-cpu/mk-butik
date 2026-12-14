@@ -41,7 +41,7 @@ class ListOrders extends ListRecords
                     function () use ($data) {
                         echo app(Faturalar::class)->muhasebeCsv($data['baslangic'], $data['bitis']);
                     },
-                    'zeys-muhasebe-'.str_replace('-', '', substr($data['baslangic'], 0, 10)).'-'.str_replace('-', '', substr($data['bitis'], 0, 10)).'.csv',
+                    'mkbutik-muhasebe-'.str_replace('-', '', substr($data['baslangic'], 0, 10)).'-'.str_replace('-', '', substr($data['bitis'], 0, 10)).'.csv',
                     ['Content-Type' => 'text/csv; charset=UTF-8'],
                 )),
 

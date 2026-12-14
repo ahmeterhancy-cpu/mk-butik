@@ -43,7 +43,7 @@ class PanelTest extends TestCase
     {
         $this->get('/admin/login')
             ->assertOk()
-            ->assertSee('Zeys Fashion House');
+            ->assertSee('MK Butik');
     }
 
     public function test_urun_listesi_acilir(): void
@@ -123,7 +123,7 @@ class PanelTest extends TestCase
 
     public function test_yonetici_komutu_hesap_olusturur(): void
     {
-        $this->artisan('zeys:yonetici', [
+        $this->artisan('mk:yonetici', [
             '--ad' => 'Test Yönetici',
             '--eposta' => 'yeni@example.test',
             '--parola' => 'CokGuvenliParola1',
@@ -134,7 +134,7 @@ class PanelTest extends TestCase
 
     public function test_kisa_parola_reddedilir(): void
     {
-        $this->artisan('zeys:yonetici', [
+        $this->artisan('mk:yonetici', [
             '--ad' => 'Test',
             '--eposta' => 'kisa@example.test',
             '--parola' => 'kisa',

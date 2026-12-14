@@ -4,17 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('baslik', config('shop.ad'))</title>
-    <meta name="description" content="@yield('aciklama', 'Zeys Fashion House — Edirne. Kadın giyim koleksiyonları.')">
-    <link rel="icon" href="{{ asset('img/zeys-logo-sm.png') }}" type="image/png">
+    <meta name="description" content="@yield('aciklama', 'MK Butik by Merve Kuş — Edirne. Kadın giyim koleksiyonları.')">
+    <link rel="icon" href="{{ asset('img/mk-logo-sm.png') }}" type="image/png">
     <link rel="canonical" href="{{ url()->current() }}">
 
     {{-- Acik Grafik: baglanti paylasildiginda kart gorunumu --}}
     <meta property="og:site_name" content="{{ config('shop.ad') }}">
     <meta property="og:type" content="@yield('og_tur', 'website')">
     <meta property="og:title" content="@yield('baslik', config('shop.ad'))">
-    <meta property="og:description" content="@yield('aciklama', 'Zeys Fashion House — Edirne. Kadın giyim koleksiyonları.')">
+    <meta property="og:description" content="@yield('aciklama', 'MK Butik by Merve Kuş — Edirne. Kadın giyim koleksiyonları.')">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="@yield('og_gorsel', asset('img/zeys-logo.png'))">
+    <meta property="og:image" content="@yield('og_gorsel', asset('img/mk-logo.png'))">
     <meta property="og:locale" content="tr_TR">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -53,7 +53,7 @@
                 @endif
                 <li>
                     <a href="{{ url('/iletisim') }}">
-                        @include('vitrin.parca.ikon', ['ad' => 'konum']) Edirne mağazamız
+                        @include('vitrin.parca.ikon', ['ad' => 'kamyon']) Türkiye’nin her yerine kargo
                     </a>
                 </li>
             </ul>
@@ -110,7 +110,7 @@
             </details>
 
             <a href="{{ url('/') }}" class="baslik-logo" aria-label="{{ config('shop.ad') }} ana sayfa">
-                <img src="{{ asset('img/zeys-logo.png') }}" alt="{{ config('shop.ad') }}" width="132" height="97">
+                <img src="{{ asset('img/mk-logo.png') }}" alt="{{ config('shop.ad') }}" width="132" height="131">
             </a>
 
             <form class="baslik-arama" method="GET" action="{{ route('catalog.search') }}" role="search">
@@ -227,7 +227,7 @@
                     @include('vitrin.parca.ikon', ['ad' => 'instagram'])
                     <div>
                         <h2>Yeni gelenleri ilk siz görün</h2>
-                        <p>Yeni sezon parçaları ve mağaza haberleri Instagram hesabımızda.</p>
+                        <p>Yeni sezon parçaları ve kampanyalar Instagram hesabımızda.</p>
                     </div>
                 </div>
                 <a class="dugme dugme-beyaz" href="https://instagram.com/{{ config('shop.sosyal.instagram') }}"
@@ -238,8 +238,8 @@
         <div class="alt-ana">
             <div class="kap alt-izgara">
                 <div class="alt-marka">
-                    <img src="{{ asset('img/zeys-logo.png') }}" alt="{{ config('shop.ad') }}" width="120" height="88" loading="lazy">
-                    <p>Edirne'deki butiğimizde özenle seçtiğimiz kadın giyim parçaları artık çevrim içi de sizinle.</p>
+                    <img src="{{ asset('img/mk-logo.png') }}" alt="{{ config('shop.ad') }}" width="120" height="120" loading="lazy">
+                    <p>Özenle seçtiğimiz kadın giyim parçaları yalnızca online butiğimizde; siparişiniz kargo ile kapınıza gelir.</p>
                     <ul class="alt-iletisim">
                         <li>@include('vitrin.parca.ikon', ['ad' => 'konum']) <address>{{ config('shop.satici.adres') }}</address></li>
                         @if (config('shop.satici.telefon'))

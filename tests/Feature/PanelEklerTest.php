@@ -345,7 +345,7 @@ class PanelEklerTest extends TestCase
 
         $order->forceFill(['created_at' => now()->subHours(3)])->save();
 
-        $this->artisan('zeys:rezerv-temizle')->assertSuccessful();
+        $this->artisan('mk:rezerv-temizle')->assertSuccessful();
 
         $this->assertSame(0, $varyant->fresh()->reserved);
         $this->assertSame('cancelled', $order->fresh()->status);
@@ -357,7 +357,7 @@ class PanelEklerTest extends TestCase
         $order = $this->siparis();
 
         // Musteri su an PayTR sayfasinda — rezervi bozulmamali
-        $this->artisan('zeys:rezerv-temizle')->assertSuccessful();
+        $this->artisan('mk:rezerv-temizle')->assertSuccessful();
 
         $this->assertSame('reserved', $order->fresh()->stock_state);
     }
@@ -368,7 +368,7 @@ class PanelEklerTest extends TestCase
         $varyant = $this->urun->fresh()->variants->first();
 
         $order->forceFill(['created_at' => now()->subHours(3)])->save();
-        $this->artisan('zeys:rezerv-temizle');
+        $this->artisan('mk:rezerv-temizle');
 
         // Gec gelen "basarili" callback
         app(OrderPayments::class)->markPaid($order->fresh());
@@ -386,7 +386,7 @@ class PanelEklerTest extends TestCase
         $varyant = $this->urun->fresh()->variants->first();
 
         $order->forceFill(['created_at' => now()->subHours(3)])->save();
-        $this->artisan('zeys:rezerv-temizle');
+        $this->artisan('mk:rezerv-temizle');
 
         // Bu arada stok baskasina satildi
         $varyant->fresh()->update(['stock' => 0]);

@@ -112,7 +112,7 @@ class SatisRaporuSayfasi extends Page
                         function () use ($r) {
                             echo app(SatisRaporu::class)->csv($r);
                         },
-                        'zeys-satis-'.$r['baslangic']->format('Ymd').'-'.$r['bitis']->format('Ymd').'.csv',
+                        'mkbutik-satis-'.$r['baslangic']->format('Ymd').'-'.$r['bitis']->format('Ymd').'.csv',
                         ['Content-Type' => 'text/csv; charset=UTF-8'],
                     );
                 }),

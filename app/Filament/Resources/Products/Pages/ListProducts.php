@@ -28,7 +28,7 @@ class ListProducts extends ListRecords
                         function () {
                             echo app(UrunCsv::class)->disaAktar();
                         },
-                        'zeys-stok-'.now()->format('Y-m-d-Hi').'.csv',
+                        'mkbutik-stok-'.now()->format('Y-m-d-Hi').'.csv',
                         ['Content-Type' => 'text/csv; charset=UTF-8'],
                     )),
 

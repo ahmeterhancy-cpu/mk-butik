@@ -1,5 +1,5 @@
 /*
- * Zeys Fashion House — vitrin JS.
+ * MK Butik — vitrin JS.
  * Calisma zamani bagimliligi YOK.
  */
 

@@ -65,7 +65,7 @@ class ProductForm
 
                     TextInput::make('base_sku')
                         ->label('SKU kökü')
-                        ->helperText('Varyant SKU\'ları bundan üretilir: ZEYS-001-M-SIYAH')
+                        ->helperText('Varyant SKU\'ları bundan üretilir: MK-001-M-SIYAH')
                         ->maxLength(60),
 
                     Select::make('collection_id')

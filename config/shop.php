@@ -12,7 +12,8 @@
 return [
 
     // Kimlik
-    'ad' => env('SHOP_AD', 'Zeys Fashion House'),
+    'ad' => env('SHOP_AD', 'MK Butik'),
+    'slogan' => env('SHOP_SLOGAN', 'by Merve Kuş'),
 
     /*
      * Demo icerigin canliya yuklenmesine acik izin. DemoSeeder canlida
@@ -36,7 +37,7 @@ return [
      */
     'kargo' => [
         'ucret' => (float) env('SHOP_KARGO_UCRET', 99.00),
-        'ucretsiz_esigi' => (float) env('SHOP_KARGO_UCRETSIZ_ESIGI', 1500.00),
+        'ucretsiz_esigi' => (float) env('SHOP_KARGO_UCRETSIZ_ESIGI', 2000.00),
         'firma' => env('SHOP_KARGO_FIRMA', ''),
     ],
 
@@ -52,32 +53,24 @@ return [
     /*
      * Iletisim kanallari. WhatsApp numarasi yerel bicimde yazilabilir
      * (05551800206); App\Support\Iletisim uluslararasi bicime cevirir.
-     * Harita gommesi bos birakilirsa adresten uretilir.
+     * Fiziksel magaza yok (yalnizca online satis): harita ve calisma saati gosterilmez.
      */
     'iletisim' => [
-        'whatsapp' => env('SHOP_WHATSAPP', '05551800206'),
-        'whatsapp_mesaj' => env('SHOP_WHATSAPP_MESAJ', 'Merhaba, Zeys Fashion House hakkinda bilgi almak istiyorum.'),
-        /*
-         * Harita: once harita_embed (tam gomme adresi), sonra harita_sorgu.
-         * TUZAK: ham adres ("... Edirne Life 5 — Edirne/Merkez") Google'da
-         * cozulemeyip DUNYA haritasi aciyordu; magaza adiyla sorgu dogru
-         * igneyi getiriyor.
-         */
-        'harita_embed' => env('SHOP_HARITA_EMBED', ''),
-        'harita_sorgu' => env('SHOP_HARITA_SORGU', 'Zeys Fashion House Edirne'),
-        'calisma_saatleri' => env('SHOP_CALISMA_SAATLERI', 'Pazartesi - Cumartesi 10.00 - 20.00'),
+        'whatsapp' => env('SHOP_WHATSAPP', '05423321746'),
+        'whatsapp_mesaj' => env('SHOP_WHATSAPP_MESAJ', 'Merhaba, MK Butik hakkinda bilgi almak istiyorum.'),
+        'calisma_saatleri' => env('SHOP_CALISMA_SAATLERI', ''),
     ],
 
     // Sosyal
     'sosyal' => [
-        'instagram' => env('SHOP_INSTAGRAM', 'zeysfashionhouse'),
+        'instagram' => env('SHOP_INSTAGRAM', 'by_mervekus'),
     ],
 
     // Satici bilgileri — yasal metinlerde ve faturada gorunur
     'satici' => [
         'unvan' => env('SHOP_SATICI_UNVAN', ''),
-        'adres' => env('SHOP_SATICI_ADRES', 'Cumhuriyet Mahallesi 3049. Sokak No:3, Edirne Life 5 — Edirne/Merkez'),
-        'telefon' => env('SHOP_SATICI_TELEFON', ''),
+        'adres' => env('SHOP_SATICI_ADRES', 'Şükrüpaşa Mahallesi — Edirne/Merkez'),
+        'telefon' => env('SHOP_SATICI_TELEFON', '0542 332 17 46'),
         'eposta' => env('SHOP_SATICI_EPOSTA', ''),
         'mersis' => env('SHOP_SATICI_MERSIS', ''),
         'vergi_dairesi' => env('SHOP_SATICI_VERGI_DAIRESI', ''),

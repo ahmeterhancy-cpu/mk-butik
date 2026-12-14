@@ -83,14 +83,14 @@ class BannerTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Zarafet', false)          // marka slaytı
-            ->assertSee('Deneyerek alın', false);  // mağaza afişi
+            ->assertSee('Kapınıza kadar', false);  // online butik afişi
     }
 
     public function test_genis_afis_panelden_degisir_ve_dis_baglanti_yeni_sekmede_acilir(): void
     {
         Banner::create(['yer' => 'genis', 'baslik' => 'Instagram Çekilişi', 'baglanti' => 'https://instagram.com/zeysfashionhouse', 'dugme_metni' => 'Katıl']);
 
-        $html = $this->get('/')->assertSee('Instagram Çekilişi')->assertDontSee('Deneyerek alın')->getContent();
+        $html = $this->get('/')->assertSee('Instagram Çekilişi')->assertDontSee('Kapınıza kadar')->getContent();
 
         $this->assertMatchesRegularExpression('#href="https://instagram.com/zeysfashionhouse"\s+rel="noopener" target="_blank"#', $html);
     }

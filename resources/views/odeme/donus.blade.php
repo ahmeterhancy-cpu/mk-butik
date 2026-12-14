@@ -14,7 +14,7 @@
 </head>
 <body>
     <main class="odeme-donus">
-        <a href="{{ url('/') }}"><img src="{{ asset('img/zeys-logo.png') }}" alt="{{ config('shop.ad') }}" width="110" height="81" style="margin:0 auto 26px"></a>
+        <a href="{{ url('/') }}"><img src="{{ asset('img/mk-logo.png') }}" alt="{{ config('shop.ad') }}" width="110" height="110" style="margin:0 auto 26px"></a>
 
         @if ($durum === 'basarili')
             <h1>Siparişiniz alındı</h1>

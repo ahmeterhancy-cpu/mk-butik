@@ -3,7 +3,7 @@
 namespace App\Support;
 
 /**
- * İletişim kanalları: WhatsApp bağlantısı ve harita adresleri.
+ * İletişim kanalları: WhatsApp bağlantısı. Fiziksel mağaza olmadığı için harita yok.
  *
  * Numara panelde/`.env`'de yerel biçimde yazılır (05551800206);
  * wa.me uluslararası biçim ister (905551800206). Dönüşüm tek yerde
@@ -53,39 +53,5 @@ class Iletisim
         $metin = $mesaj ?: (string) config('shop.iletisim.whatsapp_mesaj');
 
         return 'https://wa.me/'.$no.($metin !== '' ? '?text='.rawurlencode($metin) : '');
-    }
-
-    /**
-     * Haritanın gömülü hâli. Ayarda tam bir gömme adresi verilmediyse
-     * mağaza adresinden üretilir (anahtar gerektirmez).
-     */
-    public static function haritaGomme(): ?string
-    {
-        $ayar = trim((string) config('shop.iletisim.harita_embed'));
-
-        if ($ayar !== '') {
-            return $ayar;
-        }
-
-        $sorgu = trim((string) config('shop.iletisim.harita_sorgu'))
-            ?: trim((string) config('shop.satici.adres'));
-
-        if ($sorgu === '') {
-            return null;
-        }
-
-        return 'https://www.google.com/maps?q='.rawurlencode($sorgu).'&hl=tr&z=17&output=embed';
-    }
-
-    /** "Yol tarifi al" bağlantısı. */
-    public static function yolTarifi(): ?string
-    {
-        $adres = trim((string) config('shop.satici.adres'));
-
-        if ($adres === '') {
-            return null;
-        }
-
-        return 'https://www.google.com/maps/dir/?api=1&destination='.rawurlencode($adres);
     }
 }
