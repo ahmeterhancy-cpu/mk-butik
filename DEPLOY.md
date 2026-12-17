@@ -183,14 +183,14 @@ cPanel → Git Version Control → Manage → **iki düğme, sırayla**:
 SSH varsa:
 
 ```bash
-cd ~/public_html/mk_app && php artisan zeys:yonetici
+cd ~/public_html/mk_app && php artisan mk:yonetici
 ```
 
 SSH yoksa `.cpanel.yml`'ye geçici bir görev ekleyip **bir kez** deploy
 edin, sonra satırı **kaldırın**:
 
 ```
-- cd $APPPATH && $PHPBIN artisan zeys:yonetici --ad="Ad Soyad" --eposta="eposta@ornek.com" >> $LOG 2>&1
+- cd $APPPATH && $PHPBIN artisan mk:yonetici --ad="Ad Soyad" --eposta="eposta@ornek.com" >> $LOG 2>&1
 ```
 
 Üretilen parola `deploy-son.log` dosyasına yazılır. **Okuyup kaydedin,
@@ -230,7 +230,7 @@ cd /home/KULLANICI/public_html/mk_app && php artisan schedule:run >> /dev/null 2
 
 Bu olmazsa **takılı rezervler temizlenmez**: müşteri PayTR sayfasını
 kapatıp giderse o siparişin rezervi sonsuza kadar stok tutar, beden
-vitrinde "tükendi" görünür ama rafta durur. `zeys:rezerv-temizle` 15
+vitrinde "tükendi" görünür ama rafta durur. `mk:rezerv-temizle` 15
 dakikada bir 90 dakikadan eski bekleyen ödemelerin rezervini bırakır.
 
 Cron'un çalıştığını panonun **"Takılı rezerv"** kartından izleyin;
@@ -467,7 +467,7 @@ Eski API2 çalışıyor:
 deploy onu siler. Böyle çıktıları ayrı bir dosyaya yazdırın:
 
 ```
-artisan zeys:yonetici --ad="..." --eposta="..." > /home2/KULLANICI/yonetici-parola.txt 2>&1
+artisan mk:yonetici --ad="..." --eposta="..." > /home2/KULLANICI/yonetici-parola.txt 2>&1
 ```
 
 Okuyup panelden değiştirdikten sonra dosyayı silin.

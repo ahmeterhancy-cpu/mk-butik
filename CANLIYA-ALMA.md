@@ -16,7 +16,7 @@ Ayrıntılı anlatım ve sorun giderme: `DEPLOY.md`. Bu dosya MK Butik'e özel k
    `APP_KEY` (`php artisan key:generate --show`), `DB_*`, `MAIL_*`, `SHOP_SATICI_*`, `PAYTR_*`.
 4. Git Version Control → Manage → **Deploy HEAD Commit**.
 5. Alan adı `mkbutik.com` bu hesabın ana alan adı değilse **Domains** bölümünden `public_html`'e yöneltin; **SSL** (AutoSSL) etkinleştirin.
-6. Yönetici hesabı: `php artisan zeys:yonetici --ad="..." --eposta="..."` (komut adı eski kaldı, çalışır).
+6. Yönetici hesabı: `php artisan mk:yonetici --ad="..." --eposta="..."` (komut adı eski kaldı, çalışır).
 7. Cron: `cd $HOME/public_html/mk_app && php artisan schedule:run >> /dev/null 2>&1` (dakikada bir).
 8. PayTR panelinde callback: `https://mkbutik.com/paytr/callback`. Canlıya geçerken `PAYTR_TEST_MODE=0`.
 

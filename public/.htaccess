@@ -5,6 +5,13 @@
 
     RewriteEngine On
 
+    # Canlida HTTP ve www adreslerini https://mkbutik.com'a yonlendir
+    # (yalniz bu alan adinda; yerel gelistirmeyi etkilemez)
+    RewriteCond %{HTTPS} off [OR]
+    RewriteCond %{HTTP_HOST} ^www\.mkbutik\.com$ [NC]
+    RewriteCond %{HTTP_HOST} ^(www\.)?mkbutik\.com$ [NC]
+    RewriteRule ^ https://mkbutik.com%{REQUEST_URI} [L,R=301]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
