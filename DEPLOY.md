@@ -1,4 +1,4 @@
-# Zeys Fashion House — cPanel Deploy
+# MK Butik — cPanel Deploy
 
 Siteyi Turhost/cPanel üzerinde yayına alma tarifi.
 Referans: Ay Parçası (`ayparcasicicekci.com`) aynı yöntemle canlıda.
@@ -63,14 +63,14 @@ public_html/
 ├── build/             <- Vite çıktısı
 ├── img/
 ├── storage            <- sembolik bağ (ya da gerçek klasör, bkz. 6-D)
-└── zeys_app/          <- Laravel'in tamamı
+└── mk_app/          <- Laravel'in tamamı
     ├── .htaccess      <- ERİŞİMİ KAPATIR, bu dosya hayatidir
     ├── .env           <- elle oluşturulur, depoda YOK
     └── app/ config/ routes/ vendor/ ...
 ```
 
-> ⚠️ `zeys_app/.htaccess` olmazsa `.env` tarayıcıdan **indirilebilir**.
-> Kurulumdan sonra `https://zeysfashionhouse.com/zeys_app/.env` adresini açın:
+> ⚠️ `mk_app/.htaccess` olmazsa `.env` tarayıcıdan **indirilebilir**.
+> Kurulumdan sonra `https://mkbutik.com/mk_app/.env` adresini açın:
 > **403 dönmeli.** 200 dönerse hemen durun ve tüm parolaları değiştirin
 > (veritabanı, PayTR, e-posta).
 
@@ -114,7 +114,7 @@ cPanel → MySQL Databases: veritabanı + kullanıcı oluşturun, kullanıcıya
 
 ### 3.4 `.env` dosyasını oluşturun
 
-Dosya Yöneticisi → `public_html/zeys_app/` → Ayarlar'dan **Gizli
+Dosya Yöneticisi → `public_html/mk_app/` → Ayarlar'dan **Gizli
 Dosyaları Göster**'i açın → yeni dosya `.env`.
 
 İçeriği `.env.production.example` dosyasından kopyalayıp doldurun.
@@ -183,7 +183,7 @@ cPanel → Git Version Control → Manage → **iki düğme, sırayla**:
 SSH varsa:
 
 ```bash
-cd ~/public_html/zeys_app && php artisan zeys:yonetici
+cd ~/public_html/mk_app && php artisan zeys:yonetici
 ```
 
 SSH yoksa `.cpanel.yml`'ye geçici bir görev ekleyip **bir kez** deploy
@@ -215,7 +215,7 @@ Sonra panelden **Yasal Metinler** bölümüne girip metinleri okuyun.
 PayTR mağaza panelinde bildirim (callback) adresini **elle** girin:
 
 ```
-https://zeysfashionhouse.com/paytr/callback
+https://mkbutik.com/paytr/callback
 ```
 
 Bu yapılmazsa ödemeler alınır ama sipariş "ödendi" olmaz.
@@ -225,7 +225,7 @@ Bu yapılmazsa ödemeler alınır ama sipariş "ödendi" olmaz.
 cPanel → **Cron Jobs** → her dakika çalışacak şu satırı ekleyin:
 
 ```
-cd /home/KULLANICI/public_html/zeys_app && php artisan schedule:run >> /dev/null 2>&1
+cd /home/KULLANICI/public_html/mk_app && php artisan schedule:run >> /dev/null 2>&1
 ```
 
 Bu olmazsa **takılı rezervler temizlenmez**: müşteri PayTR sayfasını
@@ -241,15 +241,15 @@ sürekli sıfırdan büyükse cron çalışmıyordur.
 ## 4. Kurulum sonrası kontrol listesi
 
 **Güvenlik**
-- [ ] `https://zeysfashionhouse.com/zeys_app/.env` → **403**
+- [ ] `https://mkbutik.com/mk_app/.env` → **403**
 - [ ] `APP_DEBUG=false`
-- [ ] `https://zeysfashionhouse.com/robots.txt` → gerçek kurallar (tam `Disallow: /` değil)
+- [ ] `https://mkbutik.com/robots.txt` → gerçek kurallar (tam `Disallow: /` değil)
 
 **Vitrin**
 - [ ] Ana sayfa açılıyor, logo görünüyor
 - [ ] Ürün sayfasında beden/renk seçici çalışıyor
 - [ ] Sepete ekleme ve kasa açılıyor
-- [ ] `https://zeysfashionhouse.com/sitemap.xml` geçerli XML
+- [ ] `https://mkbutik.com/sitemap.xml` geçerli XML
 
 **Panel**
 - [ ] `/admin/login` açılıyor ve giriş yapılabiliyor
@@ -372,8 +372,8 @@ gitmezse yalnızca günlüğe yazılıyor.
 
 Veritabanı dışında yeniden üretilemeyen dosyalar:
 
-- `zeys_app/storage/app/public/` — ürün, kategori, slayt fotoğrafları
-- `zeys_app/storage/app/private/` — **fatura PDF'leri** (kişisel veri;
+- `mk_app/storage/app/public/` — ürün, kategori, slayt fotoğrafları
+- `mk_app/storage/app/private/` — **fatura PDF'leri** (kişisel veri;
   herkese açık değildir, müşteri imzalı bağlantıyla indirir)
 
 Deploy bu klasörlere dokunmaz (`.cpanel.yml` `storage/`'ı kopyalamaz),

@@ -4,7 +4,7 @@
  * public_html/index.php — cPanel yerlesimi icin giris dosyasi.
  *
  * Bu dosya YALNIZCA alan adinin kok dizini degistirilemiyorsa gerekir.
- * O durumda Laravel'in tamami public_html/zeys_app/ altinda durur, web
+ * O durumda Laravel'in tamami public_html/mk_app/ altinda durur, web
  * kokunde yalniz public/ icerigi ve bu dosya bulunur.
  *
  * Kok dizin degistirilebiliyorsa bu dosyaya HIC GEREK YOK: kok dizini
@@ -12,7 +12,7 @@
  * public/index.php dosyasi calisir. O yol hem daha temiz hem daha
  * guvenli — asagidaki .htaccess hilesine bagimli kalmazsiniz.
  *
- * zeys_app/.htaccess klasoru webe tamamen kapatir (deploy her seferinde
+ * mk_app/.htaccess klasoru webe tamamen kapatir (deploy her seferinde
  * yeniden koyar). O dosya olmazsa .env disaridan okunabilir.
  *
  * Laravel'in kendi public/index.php dosyasi oldugu gibi duruyor;
@@ -24,7 +24,7 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
-$app_base = __DIR__.'/zeys_app';
+$app_base = __DIR__.'/mk_app';
 
 // Bakim kipi (php artisan down) — Laravel'in kendi perdesi
 if (file_exists($maintenance = $app_base.'/storage/framework/maintenance.php')) {

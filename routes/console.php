@@ -12,7 +12,7 @@ Artisan::command('inspire', function () {
  * Zamanlanmis isler.
  *
  * cPanel'de calismasi icin Cron Jobs'a HER DAKIKA su satir eklenmeli:
- *   cd /home/KULLANICI/public_html/zeys_app && php artisan schedule:run >> /dev/null 2>&1
+ *   cd /home/KULLANICI/public_html/mk_app && php artisan schedule:run >> /dev/null 2>&1
  * Bkz. DEPLOY.md 3.11. Cron kurulmazsa takili rezervler temizlenmez.
  */
 /*
