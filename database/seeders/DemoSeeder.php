@@ -59,7 +59,7 @@ class DemoSeeder extends Seeder
         $koleksiyonlar = [];
 
         foreach ([
-            ['Yaz 26', 'yaz-26', 'Hafif kumaşlar, açık tonlar.'],
+            ['Kış 26', 'kis-26', 'Sıcak dokular, katmanlı kombinler.'],
             ['Basic', 'basic', 'Her gardıropta duran temel parçalar.'],
         ] as $i => [$ad, $slug, $aciklama]) {
             $koleksiyonlar[$slug] = Collection::firstOrCreate(
@@ -76,14 +76,14 @@ class DemoSeeder extends Seeder
         ];
 
         $urunler = [
-            ['Saten Midi Elbise', 'elbise', 'yaz-26', 2890, ['S', 'M', 'L'], ['siyah', 'bej'], 'Yeni'],
-            ['Keten Gömlek', 'ust-giyim', 'yaz-26', 1490, ['S', 'M', 'L', 'XL'], ['ekru', 'bej'], null],
-            ['Oversize Triko', 'ust-giyim', 'basic', 1790, ['M', 'L'], ['siyah', 'ekru'], null],
-            ['Yüksek Bel Pantolon', 'alt-giyim', 'basic', 1990, ['S', 'M', 'L'], ['siyah', 'lacivert'], null],
-            ['Krep Bluz', 'ust-giyim', 'yaz-26', 1290, ['S', 'M', 'L'], ['ekru', 'siyah'], 'Yeni'],
-            ['Pileli Midi Etek', 'alt-giyim', 'yaz-26', 1690, ['S', 'M'], ['bej', 'lacivert'], null],
-            ['Kruvaze Ceket', 'ust-giyim', 'basic', 3490, ['M', 'L'], ['lacivert', 'siyah'], null],
-            ['Askılı Yazlık Elbise', 'elbise', 'yaz-26', 2190, ['S', 'M', 'L'], ['ekru', 'bej'], null],
+            ['Saten Midi Elbise', 'elbise', 'kis-26', 2890, ['S', 'M', 'L'], ['siyah', 'bej'], 'Yeni'],
+            ['Keten Gömlek', 'ust-giyim', 'basic', 1490, ['S', 'M', 'L', 'XL'], ['ekru', 'bej'], null],
+            ['Oversize Triko', 'ust-giyim', 'kis-26', 1790, ['M', 'L'], ['siyah', 'ekru'], 'Yeni'],
+            ['Yüksek Bel Pantolon', 'alt-giyim', 'kis-26', 1990, ['S', 'M', 'L'], ['siyah', 'lacivert'], null],
+            ['Krep Bluz', 'ust-giyim', 'basic', 1290, ['S', 'M', 'L'], ['ekru', 'siyah'], null],
+            ['Pileli Midi Etek', 'alt-giyim', 'kis-26', 1690, ['S', 'M'], ['bej', 'lacivert'], null],
+            ['Kruvaze Ceket', 'ust-giyim', 'kis-26', 3490, ['M', 'L'], ['lacivert', 'siyah'], null],
+            ['Askılı Yazlık Elbise', 'elbise', 'basic', 2190, ['S', 'M', 'L'], ['ekru', 'bej'], null],
         ];
 
         $sayac = 1;

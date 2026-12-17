@@ -53,16 +53,8 @@
             'gorsel' => $k->image ? asset('storage/' . $k->image) : null, 'konum' => 'sol',
         ])->all();
 
-    $genisListesi = $bannerGenis->isNotEmpty()
-        ? $bannerGenis->map($bannerBicim)->all()
-        : [
-            ['ust' => 'Online butik', 'baslik' => 'Kapınıza kadar',
-             'alt' => 'Siparişiniz özenle paketlenip kargo ile Türkiye’nin her yerine gönderilir. Sorularınız için WhatsApp’tayız.',
-             'dugme' => 'Bize ulaşın', 'adres' => url('/iletisim'), 'dis' => false, 'gorsel' => null, 'konum' => 'sol', 'ikon' => 'kamyon'],
-            ['ust' => 'Kolay iade ve değişim', 'baslik' => config('shop.cayma_hakki_gun') . ' gün içinde iade',
-             'alt' => 'Bedeni olmadı mı? Sipariş sayfanızdan birkaç tıkla değişim talebi açın.',
-             'dugme' => 'İade koşulları', 'adres' => url('/sayfa/iade-degisim'), 'dis' => false, 'gorsel' => null, 'konum' => 'sol', 'ikon' => 'iade'],
-        ];
+    // Geniş afiş yalnız panelden eklenirse görünür; yedek içerik yok.
+    $genisListesi = $bannerGenis->map($bannerBicim)->all();
 @endphp
 
 @section('icerik')
@@ -208,14 +200,16 @@
         </section>
     @endif
 
-    {{-- 6. İkili geniş afiş — panel afişleri; yoksa kargo ve iade bilgisi --}}
-    <section class="kap bolum">
-        <div class="afisler afisler-{{ min(2, count($genisListesi)) }}">
-            @foreach ($genisListesi as $afis)
-                @include('vitrin.parca.afis', ['afis' => $afis, 'sira' => $loop->iteration, 'genis' => true])
-            @endforeach
-        </div>
-    </section>
+    {{-- 6. İkili geniş afiş — yalnız panelden eklenen geniş afişler --}}
+    @if ($genisListesi !== [])
+        <section class="kap bolum">
+            <div class="afisler afisler-{{ min(2, count($genisListesi)) }}">
+                @foreach ($genisListesi as $afis)
+                    @include('vitrin.parca.afis', ['afis' => $afis, 'sira' => $loop->iteration, 'genis' => true])
+                @endforeach
+            </div>
+        </section>
+    @endif
 
     {{-- 7. Özellik şeridi --}}
     @include('vitrin.parca.ozellikler')

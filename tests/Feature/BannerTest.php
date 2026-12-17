@@ -83,7 +83,8 @@ class BannerTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Zarafet', false)          // marka slaytı
-            ->assertSee('Kapınıza kadar', false);  // online butik afişi
+            ->assertDontSee('Kapınıza kadar', false)  // yedek geniş afiş yok
+            ->assertDontSee('gün içinde iade', false);
     }
 
     public function test_genis_afis_panelden_degisir_ve_dis_baglanti_yeni_sekmede_acilir(): void

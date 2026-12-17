@@ -305,7 +305,7 @@
                 </span>
                 <span class="alt-odeme">
                     @include('vitrin.parca.ikon', ['ad' => 'kalkan'])
-                    Kredi ve banka kartıyla güvenli ödeme · PayTR
+                    Kredi ve banka kartıyla güvenli ödeme
                 </span>
             </div>
         </div>

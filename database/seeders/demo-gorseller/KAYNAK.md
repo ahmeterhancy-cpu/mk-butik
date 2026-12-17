@@ -13,9 +13,9 @@ için kırpılıp küçültüldü (imgix parametreleri: 900×1050, afişler 1800
 |---|---|
 | saten-midi-elbise-siyah.jpg, kategori-elbise.jpg | https://images.unsplash.com/photo-1656284518334-710b60cd63a0 |
 | saten-midi-elbise-bej.jpg | https://images.unsplash.com/photo-1747396206869-75ea57b325ce |
-| keten-gomlek-ekru.jpg, kategori-ust-giyim.jpg | https://images.unsplash.com/photo-1776633734216-26b0dbcf61d1 |
+| keten-gomlek-ekru.jpg | https://images.unsplash.com/photo-1776633734216-26b0dbcf61d1 |
 | keten-gomlek-bej.jpg | https://images.unsplash.com/photo-1783697862131-fb792b28091c |
-| oversize-triko-siyah.jpg | https://images.unsplash.com/photo-1549653233-423867e8feab |
+| oversize-triko-siyah.jpg, kategori-ust-giyim.jpg | https://images.unsplash.com/photo-1549653233-423867e8feab |
 | oversize-triko-ekru.jpg | https://images.unsplash.com/photo-1578795024466-26f49b4d23f6 |
 | yuksek-bel-pantolon-siyah.jpg, kategori-alt-giyim.jpg | https://images.unsplash.com/photo-1767631338127-8cd80ee2f9df |
 | yuksek-bel-pantolon-lacivert.jpg | https://images.unsplash.com/photo-1768289222386-93b3e854cf31 |
@@ -27,5 +27,5 @@ için kırpılıp küçültüldü (imgix parametreleri: 900×1050, afişler 1800
 | kruvaze-ceket-siyah.jpg | https://images.unsplash.com/photo-1639040538847-a47ef0dc004e |
 | askili-yazlik-elbise-ekru.jpg | https://images.unsplash.com/photo-1700712002712-7404052aaefc |
 | askili-yazlik-elbise-bej.jpg | https://images.unsplash.com/photo-1789110520302-3df8ce0410f0 |
-| koleksiyon-yaz-26.jpg | https://images.unsplash.com/photo-1496747611176-843222e1e57c |
+| koleksiyon-kis-26.jpg | oversize-triko-siyah.jpg ve oversize-triko-ekru.jpg fotoğraflarından birleştirildi (yukarıdaki kaynaklar) |
 | koleksiyon-basic.jpg | https://images.unsplash.com/photo-1752074210598-2faa9e582f72 |

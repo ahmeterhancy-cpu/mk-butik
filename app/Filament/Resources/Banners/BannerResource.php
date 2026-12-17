@@ -112,7 +112,7 @@ class BannerResource extends Resource
 
                     TextInput::make('baglanti')
                         ->label('Bağlantı')
-                        ->placeholder('/koleksiyon/yaz-26')
+                        ->placeholder('/koleksiyon/kis-26')
                         ->helperText('Sitedeki bir sayfa için "/" ile başlayın; başka site için tam adres (https://…).')
                         ->rule('regex:/^(\/|https?:\/\/)/')
                         ->validationMessages(['regex' => 'Bağlantı "/" ya da "https://" ile başlamalı.'])

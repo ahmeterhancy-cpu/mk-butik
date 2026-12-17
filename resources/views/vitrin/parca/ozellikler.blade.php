@@ -1,4 +1,4 @@
-{{-- Özellik şeridi — referanstaki dört kutu; yalnız doğru olan vaatler --}}
+{{-- Özellik şeridi — üç kutu; yalnız doğru olan vaatler --}}
 @php $esik = (float) config('shop.kargo.ucretsiz_esigi'); @endphp
 <section class="kap bolum">
     <ul class="ozellikler">
@@ -13,14 +13,7 @@
             @include('vitrin.parca.ikon', ['ad' => 'kalkan'])
             <div>
                 <h3>Güvenli Ödeme</h3>
-                <p>Kart bilgileriniz PayTR altyapısında</p>
-            </div>
-        </li>
-        <li>
-            @include('vitrin.parca.ikon', ['ad' => 'iade'])
-            <div>
-                <h3>{{ config('shop.cayma_hakki_gun') }} Gün İade</h3>
-                <p>Teslimden sonra gerekçesiz cayma hakkı</p>
+                <p>Kart bilgileriniz güvenli altyapıyla korunur</p>
             </div>
         </li>
         <li>

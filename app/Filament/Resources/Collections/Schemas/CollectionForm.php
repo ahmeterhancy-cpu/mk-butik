@@ -20,7 +20,7 @@ class CollectionForm
                 ->schema([
                     TextInput::make('name')
                         ->label('Koleksiyon adı')
-                        ->placeholder('Yaz 26 / Basic')
+                        ->placeholder('Kış 26 / Basic')
                         ->required()
                         ->maxLength(120),
 
@@ -31,7 +31,7 @@ class CollectionForm
 
                     Textarea::make('description')
                         ->label('Açıklama')
-                        ->placeholder('Hafif kumaşlar, açık tonlar.')
+                        ->placeholder('Sıcak dokular, katmanlı kombinler.')
                         ->rows(3)
                         ->columnSpanFull(),
                 ]),
